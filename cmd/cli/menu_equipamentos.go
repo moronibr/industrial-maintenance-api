@@ -24,7 +24,7 @@ func menuEquipamentos(db *sql.DB) {
 		case 2:
 			listarEquipamentos(db)
 		case 3:
-			fmt.Println("Editar")
+			editarEquipamento(db)
 		case 4:
 			fmt.Println("Excluir")
 		case 0:
@@ -70,4 +70,27 @@ func listarEquipamentos(db *sql.DB) {
 		fmt.Println(e.ID, e.Nome, e.Tipo, e.Local, e.Status)
 	}
 
+}
+
+func editarEquipamento(db *sql.DB) {
+	id := lerNumero("Qual o ID do equipamento? ")
+	e, err := manutencao.BuscarEquipamento(db, id)
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+	e.Nome = lerOuManter("Nome", e.Nome)
+	e.Tipo = lerOuManter("Tipo", e.Tipo)
+	e.Local = lerOuManter("Local", e.Local)
+	e.Status = lerOuManter("Status", e.Status)
+	quantidade, err := manutencao.AtualizarEquipamento(db, e)
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+	if quantidade == 0 {
+		fmt.Println("Não existe equipamento com o ID", id)
+		return
+	}
+	fmt.Println("Equipamento atualizado")
 }

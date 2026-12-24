@@ -55,3 +55,30 @@ func ListarEquipamentos(db *sql.DB) ([]Equipamento, error) {
 	return lista, nil
 
 }
+
+func BuscarEquipamento(db *sql.DB, id int) (Equipamento, error) {
+
+	var e Equipamento
+
+	err := db.QueryRow(
+		"SELECT id, nome, tipo, local, status FROM equipamentos WHERE id = $1",
+		id,
+	).Scan(&e.ID, &e.Nome, &e.Tipo, &e.Local, &e.Status)
+
+	if err != nil {
+		return e, err
+	}
+
+	return e, nil
+
+}
+
+func AtualizarEquipamento(db *sql.DB, e Equipamento) (int64, error) {
+	resultado, err := db.Exec("UPDATE equipamentos SET nome = $1, tipo = $2, local = $3, status = $4 WHERE id = $5",
+		e.Nome, e.Tipo, e.Local, e.Status, e.ID)
+	if err != nil {
+		return 0, err
+	}
+
+	return resultado.RowsAffected()
+}
