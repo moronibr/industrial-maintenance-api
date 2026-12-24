@@ -22,7 +22,7 @@ func menuEquipamentos(db *sql.DB) {
 		case 1:
 			criarEquipamento(db)
 		case 2:
-			fmt.Println("Listar")
+			listarEquipamentos(db)
 		case 3:
 			fmt.Println("Editar")
 		case 4:
@@ -54,5 +54,20 @@ func criarEquipamento(db *sql.DB) {
 		return
 	}
 	fmt.Println("Equipamento cadastrado com o ID", e.ID)
+
+}
+
+func listarEquipamentos(db *sql.DB) {
+
+	lista, err := manutencao.ListarEquipamentos(db)
+
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+
+	for _, e := range lista {
+		fmt.Println(e.ID, e.Nome, e.Tipo, e.Local, e.Status)
+	}
 
 }

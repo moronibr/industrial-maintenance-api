@@ -26,3 +26,32 @@ func CriarEquipamento(db *sql.DB, e Equipamento) (Equipamento, error) {
 	return e, nil
 
 }
+
+func ListarEquipamentos(db *sql.DB) ([]Equipamento, error) {
+
+	linhas, err := db.Query("SELECT id, nome, tipo, local, status FROM equipamentos ORDER BY id")
+
+	if err != nil {
+		return nil, err
+	}
+
+	defer linhas.Close()
+
+	var lista []Equipamento
+
+	for linhas.Next() {
+		var e Equipamento
+		err = linhas.Scan(&e.ID, &e.Nome, &e.Tipo, &e.Local, &e.Status)
+		if err != nil {
+			return nil, err
+		}
+		lista = append(lista, e)
+	}
+
+	err = linhas.Err()
+	if err != nil {
+		return nil, err
+	}
+	return lista, nil
+
+}
