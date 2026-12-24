@@ -1,8 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"database/sql"
+	"fmt"
 
-func menuEquipamentos() {
+	"github.com/moronibr/industrial-maintenance-api/internal/manutencao"
+)
+
+func menuEquipamentos(db *sql.DB) {
 
 	for {
 		opcao := 0
@@ -15,7 +20,7 @@ func menuEquipamentos() {
 		fmt.Scan(&opcao)
 		switch opcao {
 		case 1:
-			fmt.Println("Cadastrar")
+			criarEquipamento(db)
 		case 2:
 			fmt.Println("Listar")
 		case 3:
@@ -30,5 +35,24 @@ func menuEquipamentos() {
 
 		}
 	}
+
+}
+
+func criarEquipamento(db *sql.DB) {
+
+	var e manutencao.Equipamento
+
+	e.Nome = lerTexto("Nome: ")
+	e.Tipo = lerTexto("Tipo: ")
+	e.Local = lerTexto("Local: ")
+	e.Status = lerTexto("Status: ")
+
+	e, err := manutencao.CriarEquipamento(db, e)
+
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+	fmt.Println("Equipamento cadastrado com o ID", e.ID)
 
 }
