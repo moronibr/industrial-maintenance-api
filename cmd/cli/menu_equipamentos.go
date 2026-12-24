@@ -26,7 +26,7 @@ func menuEquipamentos(db *sql.DB) {
 		case 3:
 			editarEquipamento(db)
 		case 4:
-			fmt.Println("Excluir")
+			excluirEquipamento(db)
 		case 0:
 			fmt.Println("Retornar ao menu principal")
 			return
@@ -93,4 +93,20 @@ func editarEquipamento(db *sql.DB) {
 		return
 	}
 	fmt.Println("Equipamento atualizado")
+}
+
+func excluirEquipamento(db *sql.DB) {
+	id := lerNumero("Qual o ID do equipamento que deseja excluir? ")
+	quantidade, err := manutencao.ExcluirEquipamento(db, id)
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+
+	if quantidade == 0 {
+		fmt.Println("Não existe equipamento com o ID", id)
+		return
+	}
+
+	fmt.Println("Equipamento excluído")
 }

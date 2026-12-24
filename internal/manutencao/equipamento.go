@@ -82,3 +82,12 @@ func AtualizarEquipamento(db *sql.DB, e Equipamento) (int64, error) {
 
 	return resultado.RowsAffected()
 }
+
+func ExcluirEquipamento(db *sql.DB, id int) (int64, error) {
+	resultado, err := db.Exec("DELETE FROM equipamentos WHERE id = $1", id)
+	if err != nil {
+		return 0, err
+	}
+
+	return resultado.RowsAffected()
+}
