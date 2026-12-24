@@ -1,8 +1,20 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/moronibr/industrial-maintenance-api/internal/banco"
+)
 
 func main() {
+
+	db, err := banco.Conectar()
+	if err != nil {
+		fmt.Println("Erro:", err)
+		return
+	}
+	defer db.Close()
+	fmt.Println("Banco conectado")
 
 	fmt.Println("Olá, Seja Bem-Vindo(a)")
 
