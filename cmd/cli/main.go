@@ -16,7 +16,7 @@ func main() {
 		fmt.Scan(&opcao)
 		switch opcao {
 		case 1:
-			fmt.Println("Equipamentos")
+			menuEquipamentos()
 		case 2:
 			fmt.Println("Ordens de Serviço")
 		case 3:
